@@ -19,7 +19,7 @@ $u = rows(q($db, "SELECT * FROM users WHERE id=?", 'i', [$uid]))[0];
 $appts = rows(q($db, "SELECT a.*, d.name dname, d.specialization FROM appointments a JOIN doctors d ON d.id=a.doctor_id WHERE a.user_id=? ORDER BY a.appt_date DESC, a.appt_time DESC", 'i', [$uid]));
 $notes = array_filter($appts, fn($a) => $a['status'] !== 'Cancelled' && $a['appt_date'] >= date('Y-m-d'));
 ?>
-<h2 class="mb-3">Welcome, <?= e($u['name']) ?></h2>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3"><h2 class="mb-0">Welcome, <?= e($u['name']) ?></h2><span class="d-flex gap-2"><a href="medical_records.php" class="btn btn-primary"><i class="fa fa-folder-open"></i> Medical Records</a><a href="tracker.php" class="btn btn-success"><i class="fa fa-chart-line"></i> Health Tracker</a></span></div>
 <div class="row g-4">
 <div class="col-lg-8">
   <?php if ($notes): ?><div class="alert alert-info"><i class="fa fa-bell"></i> <strong>Notifications</strong><ul class="mb-0">
